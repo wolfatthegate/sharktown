@@ -1,0 +1,380 @@
+/*
+ * The look of the legal pages (terms.html, privacy.html), served as-is from
+ * public/ beside them. A document rather than a game screen: a sheet on a page,
+ * numbered sections and clauses with the number hung in the margin, the
+ * notices boxed, the waivers in capitals. Light by default, dark when the
+ * reader's system is, and plain black on white on paper.
+ */
+
+:root {
+  color-scheme: light dark;
+  --page: #eceff3;
+  --sheet: #ffffff;
+  --ink: #1a1e23;
+  --muted: #5a6472;
+  --rule: #d6dbe2;
+  --link: #0b55c4;
+  --head: #10273f;
+  --band: #10273f;
+  --band-ink: #f4f7fb;
+  --notice: #fff7e2;
+  --notice-rule: #c08400;
+  --box: #f4f6f9;
+  --serif: 'Iowan Old Style', 'Palatino Linotype', Palatino, 'Book Antiqua', Georgia, 'Times New Roman', serif;
+  --sans: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  --hang: 3.1em;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --page: #0b0e12;
+    --sheet: #141920;
+    --ink: #e3e7ec;
+    --muted: #98a4b2;
+    --rule: #2a323d;
+    --link: #8db8ff;
+    --head: #d7e4f4;
+    --band: #0f2236;
+    --notice: #2a2312;
+    --notice-rule: #d6a23a;
+    --box: #1a2028;
+  }
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--page);
+  color: var(--ink);
+  font: 16px/1.65 var(--sans);
+  -webkit-text-size-adjust: 100%;
+}
+
+a {
+  color: var(--link);
+  text-underline-offset: 2px;
+}
+/* The support address is one long word: on a phone, inside an indented clause, it has to be allowed to break. */
+main a {
+  overflow-wrap: anywhere;
+}
+
+/* The band across the top: whose pages these are, and the way between them. */
+.legal-bar {
+  background: var(--band);
+  color: var(--band-ink);
+}
+.legal-bar-in {
+  max-width: 880px;
+  margin: 0 auto;
+  padding: 12px 16px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 6px 24px;
+}
+.legal-mark {
+  color: inherit;
+  text-decoration: none;
+  font-weight: 800;
+  letter-spacing: 0.2em;
+  font-size: 15px;
+}
+.legal-mark small {
+  margin-left: 10px;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  font-size: 12px;
+  opacity: 0.7;
+}
+.legal-nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 18px;
+  margin-left: auto;
+  font-size: 14px;
+}
+.legal-nav a {
+  color: inherit;
+  text-decoration: none;
+  opacity: 0.8;
+}
+.legal-nav a:hover,
+.legal-nav a[aria-current='page'] {
+  opacity: 1;
+  text-decoration: underline;
+  text-underline-offset: 5px;
+}
+
+/* The sheet. */
+.legal-sheet {
+  max-width: 880px;
+  margin: 28px auto 20px;
+  padding: 44px 60px 52px;
+  background: var(--sheet);
+  border: 1px solid var(--rule);
+  border-radius: 4px;
+  box-shadow: 0 1px 3px rgb(0 0 0 / 0.06);
+}
+@media (max-width: 700px) {
+  .legal-sheet {
+    margin: 0;
+    padding: 26px 16px 36px;
+    border-width: 0 0 1px;
+    border-radius: 0;
+    box-shadow: none;
+  }
+}
+
+.legal-kicker {
+  margin: 0 0 6px;
+  color: var(--muted);
+  font-size: 12px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+h1 {
+  margin: 0 0 14px;
+  color: var(--head);
+  font: 600 2.4rem/1.12 var(--serif);
+}
+.legal-dates {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2px 28px;
+  margin: 0 0 28px;
+  padding-bottom: 18px;
+  border-bottom: 3px double var(--rule);
+  color: var(--muted);
+  font-size: 14px;
+}
+
+h2 {
+  margin: 40px 0 14px;
+  padding-top: 18px;
+  border-top: 1px solid var(--rule);
+  color: var(--head);
+  font: 600 1.32rem/1.3 var(--serif);
+}
+h2:not(.plain) {
+  padding-left: var(--hang);
+  text-indent: calc(-1 * var(--hang));
+}
+h2 .n {
+  display: inline-block;
+  min-width: var(--hang);
+  text-indent: 0;
+}
+h2.plain {
+  margin: 0 0 10px;
+  padding: 0;
+  border: 0;
+  font: 700 12.5px/1.4 var(--sans);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+/* A numbered clause: its number hangs in the margin, its words in line below the heading's. */
+.cl {
+  margin: 0 0 12px;
+  padding-left: var(--hang);
+  text-indent: calc(-1 * var(--hang));
+}
+.cl > .no {
+  display: inline-block;
+  width: var(--hang);
+  text-indent: 0;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+/* (a), (b), (c) under a clause. */
+ol.alpha {
+  list-style: none;
+  counter-reset: alpha;
+  margin: -4px 0 14px;
+  padding-left: var(--hang);
+}
+ol.alpha > li {
+  counter-increment: alpha;
+  margin: 5px 0;
+  padding-left: 2.2em;
+  text-indent: -2.2em;
+}
+ol.alpha > li::before {
+  content: '(' counter(alpha, lower-alpha) ')';
+  display: inline-block;
+  width: 2.2em;
+  text-indent: 0;
+}
+@media (max-width: 700px) {
+  :root {
+    --hang: 2.7em;
+  }
+  ol.alpha > li {
+    padding-left: 1.9em;
+    text-indent: -1.9em;
+  }
+  ol.alpha > li::before {
+    width: 1.9em;
+  }
+}
+
+.t {
+  font-weight: 700;
+}
+
+/* What has to be seen: the notice at the top, the summary, the capitals. */
+.legal-notice {
+  margin: 0 0 22px;
+  padding: 16px 20px;
+  background: var(--notice);
+  border: 1px solid var(--notice-rule);
+  border-left-width: 6px;
+  border-radius: 3px;
+}
+.legal-notice-title {
+  margin: 0 0 6px;
+  font-weight: 800;
+  font-size: 13px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+.legal-notice p:last-child {
+  margin-bottom: 0;
+}
+.legal-summary,
+.legal-toc {
+  margin: 0 0 22px;
+  padding: 18px 22px 14px;
+  background: var(--box);
+  border: 1px solid var(--rule);
+  border-radius: 3px;
+}
+.legal-summary ul {
+  margin: 0 0 10px;
+  padding-left: 1.2em;
+}
+.legal-summary li {
+  margin: 4px 0;
+}
+.legal-fine {
+  margin: 0;
+  color: var(--muted);
+  font-size: 13px;
+}
+.legal-toc ol {
+  margin: 0;
+  padding-left: 1.9em;
+  columns: 2;
+  column-gap: 40px;
+}
+.legal-toc li {
+  margin: 3px 0;
+  break-inside: avoid;
+}
+@media (max-width: 700px) {
+  .legal-toc ol {
+    columns: 1;
+  }
+}
+.caps {
+  text-transform: uppercase;
+  font-size: 0.92em;
+  letter-spacing: 0.01em;
+}
+.legal-caps {
+  margin: 0 0 14px;
+  padding: 14px 18px 2px;
+  background: var(--box);
+  border: 1px solid var(--rule);
+  border-radius: 3px;
+}
+
+.legal-address {
+  margin: 0 0 12px;
+  padding-left: var(--hang);
+  font-style: normal;
+}
+
+/* The privacy page's table and its one button. */
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.95rem;
+  margin: 4px 0 8px;
+}
+th,
+td {
+  padding: 9px 8px;
+  text-align: left;
+  vertical-align: top;
+  border-bottom: 1px solid var(--rule);
+  overflow-wrap: anywhere;
+}
+th {
+  color: var(--muted);
+  font-weight: 600;
+}
+button {
+  cursor: pointer;
+  margin-right: 8px;
+  padding: 8px 16px;
+  border: 1px solid var(--link);
+  border-radius: 4px;
+  background: transparent;
+  color: var(--link);
+  font: inherit;
+}
+
+.legal-foot {
+  max-width: 880px;
+  margin: 0 auto;
+  padding: 6px 16px 40px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 24px;
+  color: var(--muted);
+  font-size: 13px;
+}
+.legal-foot nav {
+  margin-left: auto;
+}
+
+@media print {
+  :root {
+    --page: #fff;
+    --sheet: #fff;
+    --ink: #000;
+    --muted: #333;
+    --rule: #999;
+    --link: #000;
+    --head: #000;
+    --notice: #fff;
+    --notice-rule: #000;
+    --box: #fff;
+  }
+  .legal-bar,
+  .legal-foot nav,
+  button {
+    display: none;
+  }
+  .legal-sheet {
+    max-width: none;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    box-shadow: none;
+  }
+  h2 {
+    break-after: avoid;
+  }
+  .cl,
+  ol.alpha > li {
+    orphans: 3;
+    widows: 3;
+  }
+}

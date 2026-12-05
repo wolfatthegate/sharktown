@@ -1,0 +1,208 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex" />
+    <meta name="referrer" content="no-referrer" />
+    <title>Set a new Sharktown password</title>
+    <!-- Static page, served as-is from public/ next to the game: where the
+         link in a "forgot my password" e-mail lands (online/src/logic/mail.js
+         writes that link; online/src/logic/account.js says what it is good
+         for). It imports nothing, so it opens at once on anything.
+
+         The link carries its token after the `#`, which a browser keeps to
+         itself: it is not sent to whoever serves this page, and is taken out
+         of the address bar as soon as it has been read. The new password
+         never leaves this page either — a key is made of it here (the same
+         sum as src/net/kdf.js: keep the two the same) and the key is what is
+         sent.
+
+         Where the service is, it is told and does not take anybody's word
+         for: on this machine, this machine's; otherwise online.json, which
+         the game's build writes beside it (vite.config.js). -->
+    <style>
+      :root {
+        --bg: #12161c;
+        --fg: #dde3ea;
+        --muted: #8c97a4;
+        --accent: #7ef2a5;
+        --warn: #ff8b5e;
+      }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--fg);
+        font: 16px/1.6 system-ui, -apple-system, 'Segoe UI', sans-serif;
+      }
+      main {
+        max-width: 440px;
+        margin: 0 auto;
+        padding: 40px 16px 64px;
+      }
+      h1 {
+        margin: 0 0 4px;
+        font-size: 1.5rem;
+      }
+      p {
+        color: var(--muted);
+      }
+      label {
+        display: block;
+        margin: 18px 0 6px;
+        font-size: 0.8rem;
+        letter-spacing: 0.12em;
+        color: var(--muted);
+      }
+      input {
+        box-sizing: border-box;
+        width: 100%;
+        padding: 12px 14px;
+        font: inherit;
+        color: var(--fg);
+        background: #0c1016;
+        border: 1px solid #2a323c;
+        border-radius: 10px;
+      }
+      input:focus {
+        outline: none;
+        border-color: var(--accent);
+      }
+      button {
+        margin-top: 22px;
+        width: 100%;
+        cursor: pointer;
+        border: 1px solid var(--accent);
+        border-radius: 999px;
+        padding: 12px 16px;
+        font: inherit;
+        font-weight: 700;
+        letter-spacing: 0.08em;
+        color: #06130b;
+        background: var(--accent);
+      }
+      button:disabled {
+        opacity: 0.5;
+        cursor: default;
+      }
+      #said {
+        min-height: 1.6em;
+        margin-top: 16px;
+        color: var(--warn);
+      }
+      #said.good {
+        color: var(--accent);
+      }
+      a {
+        color: var(--accent);
+      }
+      .hidden {
+        display: none;
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <h1>Set a new password</h1>
+      <p id="about">Checking your link…</p>
+      <form id="form" class="hidden" autocomplete="off">
+        <label for="pw">NEW PASSWORD</label>
+        <input id="pw" type="password" autocomplete="new-password" minlength="10" maxlength="128" required />
+        <label for="pw2">NEW PASSWORD AGAIN</label>
+        <input id="pw2" type="password" autocomplete="new-password" minlength="10" maxlength="128" required />
+        <button id="go" type="submit">SET PASSWORD</button>
+      </form>
+      <p id="said" role="status" aria-live="polite"></p>
+      <p id="done" class="hidden"><a href="./">Back to the game</a>, and sign in with your new password.</p>
+    </main>
+    <script>
+      (async () => {
+        const $ = (id) => document.getElementById(id);
+        const say = (words, good = false) => {
+          $('said').textContent = words;
+          $('said').classList.toggle('good', good);
+        };
+        const WHY = {
+          link: 'This link has run out, or was already used. Go back to the game and ask for another.',
+          password: 'A password needs at least 10 characters.',
+          match: 'The two passwords are not the same.',
+          slow: 'Too many tries from here. Wait a while and try again.',
+          setup: 'Accounts are not set up on this server yet.',
+          unreachable: 'The server could not be reached. Check your connection and try again.',
+          server: 'Something went wrong on our side. Try again.',
+        };
+
+        // The token, out of the address — and then out of the address bar.
+        const token = new URLSearchParams(location.hash.slice(1)).get('t') ?? '';
+        history.replaceState(null, '', location.pathname);
+
+        // Where the service is: this machine's own while it is being developed, and otherwise where the build says.
+        const local = ['localhost', '127.0.0.1', '[::1]'].includes(location.hostname) || location.hostname.endsWith('.localhost');
+        let server = local ? `http://${location.hostname}:8787` : '';
+        if (!server) {
+          try {
+            server = String((await (await fetch('./online.json', { cache: 'no-store' })).json()).server ?? '').replace(/\/+$/, '');
+          } catch {
+            server = '';
+          }
+        }
+        const ask = async (path, body) => {
+          if (!server) return { ok: false, why: 'unreachable' };
+          try {
+            const res = await fetch(server + path, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) });
+            return (await res.json().catch(() => null)) ?? { ok: false, why: 'server' };
+          } catch {
+            return { ok: false, why: 'unreachable' };
+          }
+        };
+
+        const b64u = (bytes) => {
+          let s = '';
+          for (const b of bytes) s += String.fromCharCode(b);
+          return btoa(s).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+        };
+        // The same sum as src/net/kdf.js's passwordKey().
+        const keyOf = async (password, salt, kdf) => {
+          const material = await crypto.subtle.importKey('raw', new TextEncoder().encode(password.normalize('NFKC')), 'PBKDF2', false, ['deriveBits']);
+          return b64u(new Uint8Array(await crypto.subtle.deriveBits({ name: kdf.name, hash: kdf.hash, salt, iterations: kdf.iterations }, material, kdf.bits)));
+        };
+
+        const checked = token ? await ask('/v1/account/reset/check', { token }) : { ok: false, why: 'link' };
+        if (!checked.ok) {
+          $('about').textContent = '';
+          say(WHY[checked.why] ?? WHY.server);
+          return;
+        }
+        $('about').textContent = 'Choose a new password. Every device signed in with the old one will be signed out.';
+        $('form').classList.remove('hidden');
+        $('pw').focus();
+
+        $('form').addEventListener('submit', async (e) => {
+          e.preventDefault();
+          const [pw, pw2] = [$('pw').value, $('pw2').value];
+          if ([...pw].length < 10 || [...pw].length > 128) return say(WHY.password);
+          if (pw !== pw2) return say(WHY.match);
+          $('go').disabled = true;
+          say('Locking your password…', true);
+          const salt = crypto.getRandomValues(new Uint8Array(16));
+          let key;
+          try {
+            key = await keyOf(pw, salt, checked.kdf);
+          } catch {
+            $('go').disabled = false;
+            return say(WHY.server);
+          }
+          const out = await ask('/v1/account/reset/confirm', { token, salt: b64u(salt), key });
+          if (!out.ok) {
+            $('go').disabled = false;
+            return say(WHY[out.why] ?? WHY.server);
+          }
+          $('form').classList.add('hidden');
+          $('about').textContent = '';
+          say('Your password is set.', true);
+          $('done').classList.remove('hidden');
+        });
+      })();
+    </script>
+  </body>
+</html>

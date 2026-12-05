@@ -1,0 +1,369 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Sharktown Privacy Policy</title>
+    <!-- Static page, served as-is from public/ next to the game, with
+         terms.html; both take their look from legal.css.
+
+         Keep it in step with what the build actually collects: if
+         analytics, storage or networking change (core/Analytics.js,
+         ui/Panels.js, net/Network.js), this page and its "Last updated" date
+         change with them.
+
+         Every line of it is meant to be true of the service as it is built:
+         what an account keeps is online/src/logic/account.js (its export() is
+         what "download your data" hands over, and remove() what "delete"
+         erases); the market's records are online/src/logic/wallet.js; what a
+         room is told and passes on is online/src/logic/room.js; what counts by
+         IP address, and for how long, is online/src/directory.js and
+         logic/lobby.js. A change to any of those is a change to this page:
+         keep them the same. What it decides, and why, is in
+         docs/accounts-and-market.md ("The legal pages, and what they
+         decide"). -->
+    <meta name="description" content="What Sharktown collects, who handles it, and the choices you have." />
+    <link rel="stylesheet" href="legal.css" />
+  </head>
+  <body>
+    <header class="legal-bar">
+      <div class="legal-bar-in">
+        <a class="legal-mark" href="./">SHARKTOWN<small>LEGAL</small></a>
+        <nav class="legal-nav" aria-label="Legal pages">
+          <a href="terms.html">Terms of Use</a>
+          <a href="privacy.html" aria-current="page">Privacy Policy</a>
+          <a href="./">Play</a>
+        </nav>
+      </div>
+    </header>
+
+    <main class="legal-sheet">
+      <p class="legal-kicker">WolfAtTheGate LLC</p>
+      <h1>Privacy Policy</h1>
+      <p class="legal-dates"><span>Last updated: December 2, 2026</span></p>
+
+      <p>
+        Sharktown is a browser game made by WolfAtTheGate LLC ("we", "us"). You can play it without telling us who you
+        are. If you make an account, which is optional and only needed for the market, we keep what the account needs
+        and no more. We don't sell your data, we don't show ads, and we don't send marketing e-mail. This page
+        explains what is collected, by whom, and why.
+      </p>
+
+      <nav class="legal-toc" aria-labelledby="contents">
+        <h2 class="plain" id="contents">Contents</h2>
+        <ol>
+          <li><a href="#collected">What is collected</a></li>
+          <li><a href="#analytics">Google Analytics</a></li>
+          <li><a href="#accounts">Accounts and how they are kept safe</a></li>
+          <li><a href="#payments">Payments</a></li>
+          <li><a href="#multiplayer">Multiplayer</a></li>
+          <li><a href="#processors">Who else handles your data</a></li>
+          <li><a href="#retention">How long it is kept</a></li>
+          <li><a href="#children">Children</a></li>
+          <li><a href="#rights">Your choices and rights</a></li>
+          <li><a href="#changes">Changes</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ol>
+      </nav>
+
+      <h2 id="collected"><span class="n">1.</span>What is collected</h2>
+      <table>
+        <tr>
+          <th>What</th>
+          <th>Who collects it</th>
+          <th>Why</th>
+        </tr>
+        <tr>
+          <td>
+            Usage statistics: pages viewed, session length, game events (like starting a mode), approximate
+            location (country, region, city), language, device, browser, screen size and the site that sent
+            you here
+          </td>
+          <td>Google Analytics, using cookies, only if you allow it</td>
+          <td>To see how many people play, where from, and which parts of the game they use</td>
+        </tr>
+        <tr>
+          <td>
+            If you make an account: your username, your e-mail address, when you made it, that you said you are 18 or
+            older and agreed to the terms (and when), and a scrambled form of your password key and of your recovery
+            key. We never receive your password itself.
+          </td>
+          <td>Our online service, which runs on Cloudflare</td>
+          <td>To sign you in, to keep what you buy, and to keep other people out</td>
+        </tr>
+        <tr>
+          <td>
+            While you are signed in: a scrambled form of each device's session, when it began and when it was last
+            used; how many wrong passwords or codes were tried lately; and codes and links that are waiting to be
+            used
+          </td>
+          <td>Our online service</td>
+          <td>To keep you signed in, and to lock out somebody who is guessing</td>
+        </tr>
+        <tr>
+          <td>
+            If you use the market: your credits, what you own, every order (which bundle, how much, when, that you
+            agreed to immediate delivery, whether it was paid, failed or was refunded, and the payment processor's reference for
+            it), and a history of what you bought and what came out of each crate
+          </td>
+          <td>Our online service</td>
+          <td>To give you what you paid for, to show you your own history, and to deal with refunds and disputes</td>
+        </tr>
+        <tr>
+          <td>
+            If you have an account: the character you made (a short code of its settings, and which clothes it is in),
+            and up to twenty earlier versions of it, each with when it was saved
+          </td>
+          <td>Our online service</td>
+          <td>So your character follows you to another device, and so you can go back to an earlier one</td>
+        </tr>
+        <tr>
+          <td>
+            If you have an account: your saved games, up to ten. Each is a copy of what the game keeps in your browser
+            about your play: story progress, character, what you have on and have found, game and sound settings, and
+            the name you use online. With each, the name you gave it and when you saved it
+          </td>
+          <td>Our online service</td>
+          <td>So you can load your saves on another device. Deleting a save while you are signed in deletes it there too</td>
+        </tr>
+        <tr>
+          <td>
+            Your card details, billing details (which can include your name, country and postcode) and e-mail
+            address, when you pay
+          </td>
+          <td>
+            Stripe, on Stripe's own page. We never see your full card number. We can see Stripe's record of the
+            payment: see Payments, below.
+          </td>
+          <td>
+            To take the payment, to work out any tax, to send you a receipt, and to deal with refunds, disputes and
+            fraud
+          </td>
+        </tr>
+        <tr>
+          <td>Your e-mail address and the message, when we send you a code, a notice or a confirmation of a purchase</td>
+          <td>Resend, which delivers our e-mail</td>
+          <td>
+            To deliver sign-in codes, password links, security notices, and confirmations of what you buy or have
+            refunded
+          </td>
+        </tr>
+        <tr>
+          <td>
+            While you are in a multiplayer room: where you are in the city, what you are doing, your character's
+            look and what you drive, and a name
+          </td>
+          <td>Our online service, which passes it to the other players in your room</td>
+          <td>To show you to the people you are playing with</td>
+        </tr>
+        <tr>
+          <td>Your IP address, and the country it appears to be in</td>
+          <td>
+            Our online service, which turns it into a one-way fingerprint that changes every day and keeps only that;
+            Cloudflare and GitHub, in their own server logs. Other players never receive it and never connect to you
+            directly.
+          </td>
+          <td>
+            To limit how often one address can try to sign in or join rooms, to decide whether credits and crates
+            may be sold where you are and in which currency their prices are shown, and to serve and secure the website
+          </td>
+        </tr>
+        <tr>
+          <td>
+            Your saved games, the character you made, your interface and graphics preferences, your cookie choice, and
+            (if you sign in) a token that keeps you signed in on this device
+          </td>
+          <td>Your own browser only (local storage)</td>
+          <td>So the game remembers you between visits</td>
+        </tr>
+      </table>
+
+      <h2 id="analytics"><span class="n">2.</span>Google Analytics</h2>
+      <p>
+        Google Analytics only runs if you choose "Allow" when the game asks. If you choose "No thanks", it
+        never loads and no analytics cookies are set. The game works the same either way.
+      </p>
+      <p>
+        When it runs, Google Analytics sets cookies in your browser and sends usage data to Google. Google
+        uses your IP address to estimate your location and does not show it to us. We never send Google
+        anything that identifies you personally, and nothing about your account or what you buy. You can read
+        <a href="https://policies.google.com/technologies/partner-sites" target="_blank" rel="noopener noreferrer"
+          >how Google uses this data</a
+        >.
+      </p>
+      <p>
+        <button id="reset-consent" type="button">Change my cookie choice</button>
+        <span id="reset-consent-done" hidden>Done. The game will ask again next time you open it.</span>
+      </p>
+
+      <h2 id="accounts"><span class="n">3.</span>Accounts and how they are kept safe</h2>
+      <p>
+        An account is optional. You need one only to use the market. It is for adults: you have to be 18 or older to
+        make one.
+      </p>
+      <ul>
+        <li>
+          <strong>Your password never reaches us.</strong> Your device turns it into a key, and only that key is sent.
+          We scramble the key again before keeping it, so what we store can't be used to sign in and can't be turned
+          back into your password.
+        </li>
+        <li>
+          <strong>Signing in takes two steps:</strong> your password, and a six-digit code sent to your e-mail address.
+          Codes last ten minutes, and too many wrong tries lock the account for a while.
+        </li>
+        <li>
+          <strong>Your recovery key</strong> is shown to you once, when you make the account. We keep only a scrambled
+          form of it and can't show it to you again. It stands in for the e-mail code if you lose access to your
+          address, and is replaced by a new one each time it is used.
+        </li>
+        <li>
+          <strong>Your username is never shown to other players.</strong> It is only for signing in. Your e-mail address
+          is used for sign-in codes, password links, security notices and confirmations of what you buy or have
+          refunded, and for nothing else.
+        </li>
+        <li>
+          The list that lets us find an account by its e-mail address stores a one-way fingerprint of the address, not
+          the address itself.
+        </li>
+      </ul>
+      <p>
+        No system is perfectly secure. If we learn that your account data has been exposed, we will tell you and the
+        authorities as the law requires. If you think someone has got into your account, change your password and
+        use "sign out everywhere else" in the market's ACCOUNT tab, then tell us.
+      </p>
+
+      <h2 id="payments"><span class="n">4.</span>Payments</h2>
+      <p>
+        While the market shows the word SANDBOX, nothing is charged and no payment details are asked for. When real
+        purchases are on, you pay on a page run by Stripe. Stripe receives your card and billing details and your
+        e-mail address (we pass your address to Stripe so that the receipt reaches you) and, where tax applies,
+        works it out from where you are. We also send Stripe your account's internal number and the order's, so
+        that the payment can be matched to your account. Stripe tells our online service only whether the payment
+        went through, for how much and in which currency, and a reference number, and that is all the service keeps of it.
+      </p>
+      <p>
+        Stripe keeps its own record of each payment, and we can look at that record in Stripe's dashboard: your name
+        and billing details as you gave them to Stripe, your e-mail address, the country, type and last four digits
+        of your card, and Stripe's own assessment of the risk of fraud. We use it only to give refunds, answer
+        disputes, prevent fraud, and keep the accounts and tax records the law requires. We never see your full
+        card number or its security code. Stripe uses and keeps that data under its own
+        <a href="https://stripe.com/privacy" target="_blank" rel="noopener noreferrer">privacy policy</a>.
+      </p>
+
+      <h2 id="multiplayer"><span class="n">5.</span>Multiplayer</h2>
+      <p>
+        Multiplayer goes through our online service, which runs on Cloudflare. Your game tells the service where you
+        are and what you are doing, and the service passes that to the other players in your room. Other players do
+        not see your IP address, your username or your e-mail address. They see your character, what you drive, and
+        a name: in a public room, two words the service picks for you; in a private room, the name you typed, if you
+        typed one. While you are in a room, the room holds the daily fingerprint of your IP address, not the address
+        itself, so that it can limit how many connections come from one address; it lets go of it when you leave. The service keeps no record of where you were or what
+        you did once you have left, except that the scoreboard of a game you finished shows your name and score to
+        that room until its next game or until the room empties. Multiplayer is off unless you create or join a room,
+        which includes opening someone's room invite link.
+      </p>
+
+      <h2 id="processors"><span class="n">6.</span>Who else handles your data</h2>
+      <p>We use a small number of companies to run the game. Each handles only what its job needs:</p>
+      <ul>
+        <li>
+          <a href="https://www.cloudflare.com/privacypolicy/" target="_blank" rel="noopener noreferrer">Cloudflare</a>
+          runs our online service: accounts, the market and multiplayer rooms.
+        </li>
+        <li>
+          <a href="https://stripe.com/privacy" target="_blank" rel="noopener noreferrer">Stripe</a> takes payments.
+        </li>
+        <li>
+          <a href="https://resend.com/legal/privacy-policy" target="_blank" rel="noopener noreferrer">Resend</a>
+          delivers our e-mail.
+        </li>
+        <li>
+          <a
+            href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement"
+            target="_blank"
+            rel="noopener noreferrer"
+            >GitHub</a
+          >
+          hosts the game's website (GitHub Pages) and keeps logs of visits, including IP addresses.
+        </li>
+        <li>
+          <a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer">Google</a>
+          provides analytics, only if you allow it.
+        </li>
+      </ul>
+      <p>
+        We don't sell your personal information, and we don't share it with anyone for advertising. We may disclose
+        it if the law requires us to. These companies may process data in the United States and in other countries
+        where they operate.
+      </p>
+
+      <h2 id="retention"><span class="n">7.</span>How long it is kept</h2>
+      <ul>
+        <li>An account that was started but never confirmed is deleted after 24 hours.</li>
+        <li>Your account, and its purchase history, is kept until you delete it.</li>
+        <li>A device stays signed in for up to 30 days after it was last signed in.</li>
+        <li>Sign-in codes last ten minutes; password links last thirty.</li>
+        <li>Counts of how often an IP address has asked for something are held in memory only, under its fingerprint, and
+          are lost whenever that part of the service goes idle or restarts.</li>
+        <li>
+          When you delete your account, it is erased from our service straight away, purchase history included.
+          Stripe's record of any payments you made is not erased with it: Stripe keeps it, and we can still see it
+          there, for as long as the law on tax, accounts and payment disputes requires.
+        </li>
+      </ul>
+
+      <h2 id="children"><span class="n">8.</span>Children</h2>
+      <p>
+        Sharktown is not directed at children under 13, and we don't knowingly collect personal information
+        from them. Accounts and purchases are for people who are 18 or older. If you believe a child has made an
+        account, tell us and we will delete it.
+      </p>
+
+      <h2 id="rights"><span class="n">9.</span>Your choices and rights</h2>
+      <p>If you have an account, the market's ACCOUNT tab lets you, at any time:</p>
+      <ul>
+        <li><strong>download your data</strong>: everything we keep about you, in one file;</li>
+        <li><strong>restore an earlier version</strong> of your character, or save both characters to a file of your own;</li>
+        <li><strong>change</strong> your e-mail address or your password;</li>
+        <li><strong>sign out</strong> every other device;</li>
+        <li><strong>delete your account</strong>, which erases it from our service.</li>
+      </ul>
+      <p>
+        Depending on where you live (for example the EU, the UK or California), you may also have rights to access,
+        correct, delete, restrict or object to the use of your data, to take it elsewhere, and to complain to your
+        data protection authority. Where the law asks for a reason for each use: we keep account and purchase data
+        because we need it to provide what you asked for and to meet our legal duties on tax and accounts; we use IP addresses to protect the service, which is in our
+        legitimate interest and yours; and analytics run only with your consent, which you can withdraw above. To ask
+        about any of this, contact us below. Clearing your browser's cookies and site data removes everything stored
+        on your device, including your saved games (those on your account stay on it).
+      </p>
+
+      <h2 id="changes"><span class="n">10.</span>Changes</h2>
+      <p>
+        If the game starts collecting anything new, we'll update this page and the date at the top before that change
+        goes live, and if it matters to people with accounts we will say so in the game.
+      </p>
+
+      <h2 id="contact"><span class="n">11.</span>Contact</h2>
+      <p>
+        WolfAtTheGate LLC. For anything about your account or your personal data, including the requests above, write
+        to <a href="mailto:sharktownsupport@wolfatthegate.com">sharktownsupport@wolfatthegate.com</a>.
+      </p>
+    </main>
+
+    <footer class="legal-foot">
+      <span>© 2026 WolfAtTheGate LLC. All rights reserved. Sharktown is a trademark of WolfAtTheGate LLC.</span>
+      <nav aria-label="Legal pages"><a href="terms.html">Terms of Use</a> · <a href="privacy.html">Privacy Policy</a></nav>
+    </footer>
+    <script>
+      // Same key as CONSENT_KEY in src/core/Analytics.js. Clearing it makes the
+      // game ask again; analytics already loaded in an open tab stays until reload.
+      document.getElementById('reset-consent').addEventListener('click', () => {
+        try {
+          localStorage.removeItem('shardtown.analyticsConsent.v1');
+        } catch {}
+        document.getElementById('reset-consent-done').hidden = false;
+      });
+    </script>
+  </body>
+</html>

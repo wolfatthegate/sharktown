@@ -1,0 +1,685 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Sharktown Terms of Use</title>
+    <meta name="description" content="The terms that apply to Sharktown, its online service, accounts and market." />
+    <link rel="stylesheet" href="legal.css" />
+    <!-- Static page, served as-is from public/ next to the game, with
+         privacy.html; both take their look from legal.css.
+
+         It says what the game and its online service do as they are built
+         (accounts: online/src/logic/account.js; the market: src/net/market.js,
+         online/src/logic/wallet.js; what is kept: online/src/account.js). A
+         change to what the service does is a change to this page: keep the
+         two the same. What it decides, and why, is in
+         docs/accounts-and-market.md, "The legal pages, and what they decide".
+
+         The support address is SUPPORT in src/net/market.js: the same here
+         (tests/support.test.js). The letters the service sends link to
+         #refunds, so that id stays. Section numbers are written out and the
+         text refers to them ("Section 8"): a new section goes in at the end,
+         or every reference to the ones after it moves with it. -->
+  </head>
+  <body>
+    <header class="legal-bar">
+      <div class="legal-bar-in">
+        <a class="legal-mark" href="./">SHARKTOWN<small>LEGAL</small></a>
+        <nav class="legal-nav" aria-label="Legal pages">
+          <a href="terms.html" aria-current="page">Terms of Use</a>
+          <a href="privacy.html">Privacy Policy</a>
+          <a href="./">Play</a>
+        </nav>
+      </div>
+    </header>
+
+    <main class="legal-sheet">
+      <p class="legal-kicker">WolfAtTheGate LLC</p>
+      <h1>Terms of Use</h1>
+      <p class="legal-dates">
+        <span>Effective date: December 3, 2026</span>
+        <span>Last updated: December 3, 2026</span>
+      </p>
+
+      <section class="legal-notice" aria-label="Important notice">
+        <p class="legal-notice-title">Important: please read carefully</p>
+        <p>
+          These Terms of Use are a legally binding agreement between you and WolfAtTheGate LLC. By playing Sharktown,
+          creating an account, or buying anything in the Market, you agree to them. In particular,
+          <a href="#changes-to-the-market">Section 8</a> allows us to change or remove any Virtual Item, including one
+          you have paid for, at any time; <a href="#harassment">Section 10</a> and
+          <a href="#termination">Section 11</a> allow us to suspend or close accounts; and
+          <a href="#warranty">Sections 16</a> and <a href="#liability">17</a> disclaim warranties and limit our
+          liability. Nothing in these Terms takes away rights that the law where you live gives you and that cannot be
+          waived by contract.
+        </p>
+      </section>
+
+      <section class="legal-summary" aria-labelledby="summary">
+        <h2 class="plain" id="summary">Summary of key terms</h2>
+        <ul>
+          <li>The game is free to play. An account is optional and is needed only for the Market.</li>
+          <li>You must be 13 or older to play, and 18 or older to create an account or buy anything.</li>
+          <li>
+            What is sold gives whoever has it a real advantage in the game, against other players too, and says what
+            it is before you buy it.
+          </li>
+          <li>Credits and Virtual Items are licences, not property. They have no cash value and cannot be cashed out.</li>
+          <li>
+            We may change or remove anything sold, whatever you paid for it. A change is not, by itself, grounds for a
+            refund.
+          </li>
+          <li>An unused Credit bundle can be refunded within 14 days of purchase.</li>
+          <li>Harassing the people who make the game can get your account closed.</li>
+          <li>These Terms are governed by the law of Ohio, USA. Your local consumer rights still apply.</li>
+        </ul>
+        <p class="legal-fine">
+          This summary is for convenience only and is not part of the Terms. Where it differs from the Terms, the Terms
+          govern.
+        </p>
+      </section>
+
+      <nav class="legal-toc" aria-labelledby="contents">
+        <h2 class="plain" id="contents">Contents</h2>
+        <ol>
+          <li><a href="#about">About These Terms</a></li>
+          <li><a href="#eligibility">Eligibility</a></li>
+          <li><a href="#accounts">Accounts</a></li>
+          <li><a href="#market">The Market, Credits and Virtual Items</a></li>
+          <li><a href="#crates">Crates</a></li>
+          <li><a href="#paying">Prices, Payment and Taxes</a></li>
+          <li><a href="#refunds">Delivery, Cancellation and Refunds</a></li>
+          <li><a href="#changes-to-the-market">Changes to the Market and to Virtual Items</a></li>
+          <li><a href="#conduct">Rules of Conduct</a></li>
+          <li><a href="#harassment">The People Who Make the Game</a></li>
+          <li><a href="#termination">Suspension and Termination</a></li>
+          <li><a href="#your-content">Your Content</a></li>
+          <li><a href="#our-rights">Our Intellectual Property</a></li>
+          <li><a href="#third-parties">Third-Party Services</a></li>
+          <li><a href="#security">Security</a></li>
+          <li><a href="#warranty">Disclaimer of Warranties</a></li>
+          <li><a href="#liability">Limitation of Liability</a></li>
+          <li><a href="#indemnity">Indemnity</a></li>
+          <li><a href="#disputes">Disputes and Governing Law</a></li>
+          <li><a href="#changes">Changes to These Terms</a></li>
+          <li><a href="#general">General</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ol>
+      </nav>
+
+      <section id="about">
+        <h2><span class="n">1.</span>About These Terms</h2>
+        <p class="cl">
+          <span class="no">1.1</span>These Terms of Use (the <span class="t">“Terms”</span>) are an agreement between
+          you and WolfAtTheGate LLC (<span class="t">“WolfAtTheGate”</span>, <span class="t">“we”</span>,
+          <span class="t">“us”</span> or <span class="t">“our”</span>). They govern your use of Sharktown: the game,
+          its website, its online service, accounts, and the in-game Market (together, the
+          <span class="t">“Services”</span>).
+        </p>
+        <p class="cl">
+          <span class="no">1.2</span>By playing, creating an account, or making a purchase, you accept these Terms. If
+          you do not accept them, do not use the Services.
+        </p>
+        <p class="cl">
+          <span class="no">1.3</span>Our <a href="privacy.html">Privacy Policy</a> explains what personal data we collect
+          and how we use it. It forms part of these Terms.
+        </p>
+        <p class="cl">
+          <span class="no">1.4</span><strong>Beta.</strong> The Services are in active development. Features may change,
+          break, be reset or disappear, and we may change, suspend or discontinue all or part of the Services at any
+          time. What that means for anything you have paid for is set out in
+          <a href="#changes-to-the-market">Section 8</a>.
+        </p>
+      </section>
+
+      <section id="eligibility">
+        <h2><span class="n">2.</span>Eligibility</h2>
+        <p class="cl"><span class="no">2.1</span>You must be at least 13 years old to use the Services.</p>
+        <p class="cl">
+          <span class="no">2.2</span>You must be at least 18 years old to create an account or to buy anything. If you
+          are under 18, do not create an account, and do not use anyone else's account to make purchases.
+        </p>
+        <p class="cl">
+          <span class="no">2.3</span>You may not use the Services where doing so is against the law that applies to
+          you. You may not buy anything if you are located in a country or region subject to comprehensive United
+          States sanctions, or are named on a United States government list of restricted parties.
+        </p>
+      </section>
+
+      <section id="accounts">
+        <h2><span class="n">3.</span>Accounts</h2>
+        <p class="cl">
+          <span class="no">3.1</span>You do not need an account to play the story or to play online. An account holds
+          what you obtain in the Market, so the Market asks you to create one.
+        </p>
+        <p class="cl">
+          <span class="no">3.2</span>You must give a real e-mail address that you control, and keep it current: your
+          sign-in codes, and confirmations of what you buy, are sent to it.
+        </p>
+        <p class="cl">
+          <span class="no">3.3</span>One account per person. You may not share, sell or transfer your account, or let
+          anyone else use it.
+        </p>
+        <p class="cl">
+          <span class="no">3.4</span>Signing in takes two things: your password, and a code we e-mail you. Keep your
+          password to yourself. Nobody from Sharktown will ever ask you for your password, a sign-in code, or your
+          recovery key.
+        </p>
+        <p class="cl">
+          <span class="no">3.5</span>When you create an account you are shown a <strong>recovery key</strong>, once. Keep
+          it somewhere safe that is not your e-mail. If you lose access to your e-mail address, your password and that
+          key get you back in. If you forget your password, we can e-mail you a link to set a new one.
+        </p>
+        <p class="cl">
+          <span class="no">3.6</span><strong
+            >If you lose both your password and access to your e-mail address, or both your e-mail address and your
+            recovery key, we cannot recover your account.</strong
+          >
+          The Services are built so that we cannot get into your account either.
+        </p>
+        <p class="cl">
+          <span class="no">3.7</span>You are responsible for everything done with your account. If you think someone
+          else has got into it, change your password, use “sign out everywhere else”, and tell us.
+        </p>
+        <p class="cl">
+          <span class="no">3.8</span>You may delete your account at any time from the ACCOUNT tab in the Market.
+          Deletion is permanent: your Credits and Virtual Items go with it and cannot be restored.
+        </p>
+      </section>
+
+      <section id="market">
+        <h2><span class="n">4.</span>The Market, Credits and Virtual Items</h2>
+        <p class="cl">
+          <span class="no">4.1</span><strong>Definitions.</strong> The <span class="t">“Market”</span> is the in-game
+          store. <span class="t">“Credits”</span> are the in-game currency, sold in bundles and spent in the Market.
+          <span class="t">“Virtual Items”</span> are anything you obtain in the Market, including cars, gun finishes,
+          outfits and wardrobe pieces, hair styles, tattoos, gear and the Online Identity. A
+          <span class="t">“One of One”</span> is a Virtual Item of which a single copy exists. A
+          <span class="t">“Limited Edition”</span> is a Virtual Item of which only the number stated on it in the
+          Market will ever be sold.
+        </p>
+        <p class="cl">
+          <span class="no">4.2</span><strong>A licence, not property.</strong> Credits and Virtual Items are a limited,
+          personal, non-exclusive, non-transferable and revocable licence to use a feature of the Services, for as long
+          as the Services offer it and your account exists. You do not own them. They are not money and have no cash
+          value; they cannot be exchanged for money or for anything of value outside the Services, and they can be used
+          only in Sharktown. Except for the sale of a One of One under Section 4.6, they cannot be sold, traded or
+          transferred.
+        </p>
+        <p class="cl">
+          <span class="no">4.3</span><strong>What you buy is an advantage.</strong> Virtual Items are not only looks.
+          Each one (except the Online Identity) makes you stronger in the game while you use it, in your own story and
+          in rooms with other players alike: a Market car is faster and tougher than the car it is built on; a gun
+          finish makes that gun do more (more damage, faster fire, bigger magazines or bigger explosions); an outfit is
+          armour; a piece of the wardrobe, a hair style or a tattoo gives armour, health back, more damage, more money,
+          less attention from the police, a glide, or a power you set off with a key (a falling star, fire, lightning
+          and others) that hurts people, other players included; and gear (boots and the cloak) lets you jump far
+          higher, run faster and longer, or be all but invisible for up to twenty seconds at a time. What each Virtual
+          Item does is written on it in the Market before you buy it. A player who has bought Virtual Items therefore
+          has an advantage over one who has not, and in a room with other players you may meet people with more of them
+          than you. We may change how strong any Virtual Item is, stronger or weaker (see
+          <a href="#changes-to-the-market">Section 8</a>), and we may later match or separate players by what they
+          have. Nothing you buy changes anything outside the game.
+        </p>
+        <p class="cl">
+          <span class="no">4.4</span><strong>Credits.</strong> There is one kind of Credit. Its rate (100 Credits to one
+          US dollar, or to the price we set for that in your own currency) is shown with the prices. The only way
+          Credits pass between players is the sale of a One of One.
+        </p>
+        <p class="cl">
+          <span class="no">4.5</span><strong>Online Identity.</strong> Making a character, and playing the story as them,
+          is free, except for a few hair styles and tattoos that are sold in the Market: you can try those on while you
+          make your character, and your character wears them in the game once you own them. The Online Identity is what
+          makes other players see the character you made instead of the stock one.
+        </p>
+        <p class="cl">
+          <span class="no">4.6</span><strong>One of Ones.</strong> While you hold a One of One you may offer it to other
+          players for Credits, at a price you choose within the limits shown. We keep 5% of the Credits paid. What you
+          receive is Credits, which cannot be turned into money. You must have held the item for a day first. A One of
+          One is never in a crate. We may reverse a sale made from an account that was broken into, or paid for with a
+          payment that was reversed. If an account is deleted, what it held goes back to the Market.
+        </p>
+        <p class="cl">
+          <span class="no">4.7</span><strong>Limited Editions.</strong> A Limited Edition is sold only while copies are
+          left: the Market shows how many there are and how many are left, and when the last is sold, no more will be
+          sold. Phoenix Wings are a Limited Edition of ten. The count is kept by our service, one sale at a time, and is
+          kept apart for the sandbox and for real purchases (Section 4.9). Each account can have one copy. A Limited
+          Edition is bought from the Market only, never from another player, and is never in a crate or a bundle. If
+          an account holding one is deleted, that copy goes back to the Market and may be sold again. Section 8 applies
+          to Limited Editions as to any other Virtual Item.
+        </p>
+        <p class="cl">
+          <span class="no">4.8</span><strong>Daily rewards.</strong> Credits given for coming back have no cash value
+          and cannot be refunded. Making more than one account to collect them is not allowed, and we may take back
+          rewards collected that way.
+        </p>
+        <p class="cl">
+          <span class="no">4.9</span><strong>Sandbox.</strong> While the Market shows the word SANDBOX, it is a test: no
+          money is taken and no card is asked for. Credits and Virtual Items obtained in the sandbox have no value and
+          are not carried over when real purchases begin. We may put the Market back into the sandbox for a short time
+          after real purchases have begun, for example while something is being fixed. What you bought with real money
+          is not lost while we do: it is kept apart, and is yours again as soon as real purchases resume.
+        </p>
+        <p class="cl">
+          <span class="no">4.10</span><strong>Errors.</strong> If Credits or Virtual Items reach an account through a
+          bug, an exploit, an error or fraud, we may remove them or correct the balance. If an order is placed at a
+          price shown in error, we may cancel it and refund what was paid.
+        </p>
+      </section>
+
+      <section id="crates">
+        <h2><span class="n">5.</span>Crates</h2>
+        <p class="cl">
+          <span class="no">5.1</span>A crate gives you one Virtual Item from its list, chosen at random. So that you know
+          what you are paying for:
+        </p>
+        <ol class="alpha">
+          <li>your chance of each item is shown before you pay, worked out for your account as it stands;</li>
+          <li>
+            a crate never gives you something you already own, and a crate whose contents you already own cannot be
+            bought;
+          </li>
+          <li>everything in every crate can also be bought outright, at its own price;</li>
+          <li>
+            what comes out of a crate gives an advantage in the game, like everything else in the Market, and what it
+            does is shown on it in the crate's list before you pay;
+          </li>
+          <li>
+            what comes out has no cash value and cannot be sold, traded or cashed out. (A One of One, the only Virtual
+            Item that can be sold to another player, is never in a crate.)
+          </li>
+        </ol>
+        <p class="cl">
+          <span class="no">5.2</span>Crates are not sold in every country. Where the law does not allow them, the
+          Market does not offer them, and you may not use a VPN or anything else to get around that.
+        </p>
+      </section>
+
+      <section id="paying">
+        <h2><span class="n">6.</span>Prices, Payment and Taxes</h2>
+        <p class="cl">
+          <span class="no">6.1</span>Prices are shown, and charged, in the currency of the country you appear to be in
+          where we have a price in that currency, and in US dollars everywhere else. Where there is a local price you
+          may choose to pay in US dollars instead. Local prices are set by us from the US dollar price, rounded, and
+          changed from time to time as exchange rates move; the price that applies is the one shown when you pay.
+        </p>
+        <p class="cl">
+          <span class="no">6.2</span>The price shown is the whole of what we charge: where sales tax or VAT applies, it
+          is included in the price, not added to it. If your card is in a different currency from the price, your bank
+          may add a charge of its own for the exchange.
+        </p>
+        <p class="cl">
+          <span class="no">6.3</span>Payments are taken by Stripe, on Stripe's own page. We never see or store your full
+          card number.
+        </p>
+        <p class="cl">
+          <span class="no">6.4</span>To keep a mistake small, an account can spend at most US$100 (at our US dollar
+          prices) on Credit bundles in a day.
+        </p>
+        <p class="cl">
+          <span class="no">6.5</span>Credits are not sold in every country. Where they are not, the Market says so.
+        </p>
+        <p class="cl">
+          <span class="no">6.6</span>A refund is made in the currency you paid in, for the amount you paid.
+        </p>
+      </section>
+
+      <section id="refunds">
+        <h2><span class="n">7.</span>Delivery, Cancellation and Refunds</h2>
+        <p class="cl">
+          <span class="no">7.1</span>Credits and Virtual Items are delivered to your account as soon as your payment
+          goes through. Before you pay, you are asked to agree that delivery starts immediately and that, once it has,
+          you lose any right you would otherwise have to cancel the purchase and get your money back just because you
+          changed your mind (in the EU and the UK, the 14-day right of withdrawal). We confirm this, and what you
+          bought, in an e-mail we send you when your payment goes through.
+        </p>
+        <p class="cl"><span class="no">7.2</span>In addition to your rights under the law:</p>
+        <ol class="alpha">
+          <li>
+            if you ask within 14 days of buying a Credit bundle, and you have not spent any of its Credits or used
+            anything that came with it, we will refund it to the way you paid. Ask at
+            <a href="mailto:sharktownsupport@wolfatthegate.com">sharktownsupport@wolfatthegate.com</a>, with the order
+            number from your e-mail. The Credits and items are taken back;
+          </li>
+          <li>
+            if something you paid for was not delivered, or does not work as described, tell us at
+            <a href="mailto:sharktownsupport@wolfatthegate.com">sharktownsupport@wolfatthegate.com</a> and we will fix
+            it or refund it. A change we make on purpose under <a href="#changes-to-the-market">Section 8</a> is not a
+            fault.
+          </li>
+        </ol>
+        <p class="cl">
+          <span class="no">7.3</span>If a payment is refunded in full, what it bought is taken back: the Credits, and
+          anything that came with the bundle. If a payment is reversed by your bank (a chargeback), we may take back
+          what it bought. If the Credits have already been spent, the account owes them: Credits that come to it after
+          that (a bundle, a daily reward, a sale) go to what it owes first, nothing can be bought with it until that is
+          settled, and we may suspend it until then.
+        </p>
+        <p class="cl">
+          <span class="no">7.4</span>Nothing in this Section limits rights you have by law that cannot be waived.
+        </p>
+      </section>
+
+      <section id="changes-to-the-market">
+        <h2><span class="n">8.</span>Changes to the Market and to Virtual Items</h2>
+        <p class="cl">
+          <span class="no">8.1</span>Sharktown is ours to shape, and it will keep changing.
+          <strong>We may change or remove any Virtual Item at any time, whatever you paid for it</strong>: how it looks,
+          what it does, how strong it is, what it is called, where it can be used, or whether it is in the game at all.
+        </p>
+        <p class="cl">
+          <span class="no">8.2</span>We may do so to fix a defect, to keep play fair between players, to keep the
+          Services running well, to comply with the law, or for the sake of the game as a whole, as we judge it.
+        </p>
+        <p class="cl">
+          <span class="no">8.3</span>Complaints, reviews, petitions and campaigns, wherever they are made, do not oblige
+          us to keep anything as it was or to undo a change.
+        </p>
+        <p class="cl">
+          <span class="no">8.4</span>A change under this Section is not, by itself, grounds for a refund. Whether to
+          give one, in money or in Credits, is at our sole discretion and decided case by case, and a refund given to
+          one person is not a promise of one to anyone else.
+        </p>
+        <p class="cl">
+          <span class="no">8.5</span>If you live in the European Union and a change makes a Virtual Item you paid for
+          more than slightly worse to use, we will tell you by e-mail beforehand what is changing and when. You may then
+          end your purchase of that item within 30 days of the change, or of our e-mail if that is later, and we will
+          refund the price you paid for it, in the form you paid it (in Credits, if you bought it with Credits).
+        </p>
+        <p class="cl">
+          <span class="no">8.6</span>We may also change what is sold, what it costs, and the chances in a crate (the
+          chances shown before you pay are always the ones that apply), and we may stop selling anything.
+        </p>
+        <p class="cl">
+          <span class="no">8.7</span>If we close the Market or shut the game down for good, we will say so in the game
+          at least 30 days beforehand wherever we reasonably can, so that you can use what you have. Credits and Virtual
+          Items are not refunded when the game ends, except where the law says they must be.
+        </p>
+        <p class="cl">
+          <span class="no">8.8</span>Nothing in this Section takes away a right that the law where you live gives you,
+          when something you paid for is changed for the worse, to a refund or to end the purchase.
+        </p>
+      </section>
+
+      <section id="conduct">
+        <h2><span class="n">9.</span>Rules of Conduct</h2>
+        <p class="cl"><span class="no">9.1</span>You may not:</p>
+        <ol class="alpha">
+          <li>harass, threaten or abuse other players;</li>
+          <li>cheat, use hacks, bots or automation, or exploit bugs, to gain an advantage, Credits or Virtual Items;</li>
+          <li>
+            tamper with, probe or try to get unauthorised access to the online service, or to other players' accounts or
+            connections;
+          </li>
+          <li>disrupt or overload the Services or the services they rely on;</li>
+          <li>buy, sell or trade accounts, Credits or Virtual Items for money or anything else of value outside the Services;</li>
+          <li>make more than one account, or pretend to be someone else;</li>
+          <li>use the Services for anything unlawful.</li>
+        </ol>
+        <p class="cl"><span class="no">9.2</span>If you find a bug or an exploit, tell us instead of using it.</p>
+        <p class="cl">
+          <span class="no">9.3</span>We may remove anyone from multiplayer for breaking these rules. Multiplayer goes
+          through our online service, which passes on what each player's game says to the others in the room. See the
+          <a href="privacy.html">Privacy Policy</a> for what that means for your data.
+        </p>
+      </section>
+
+      <section id="harassment">
+        <h2><span class="n">10.</span>The People Who Make the Game</h2>
+        <p class="cl">
+          <span class="no">10.1</span>We may suspend an account, or close it permanently, if whoever it belongs to
+          harasses the people who make Sharktown or interferes with our running of the Services. That includes:
+        </p>
+        <ol class="alpha">
+          <li>threats, or abuse or slurs aimed at any of us, whether in the game, by e-mail, on social media or anywhere else;</li>
+          <li>publishing anyone's private details, or trying to find or reach any of us at home or at work;</li>
+          <li>
+            continuing to write to, call or tag any of us after being asked to stop, or flooding our support address with
+            the same demand;
+          </li>
+          <li>getting other people to do any of these things;</li>
+          <li>pretending to be us, or attacking or overloading the online service.</li>
+        </ol>
+        <p class="cl">
+          <span class="no">10.2</span>Saying what you think of the game, or of a change we have made, is not
+          harassment; going after people is. Whether conduct has crossed that line is for us to decide.
+        </p>
+        <p class="cl">
+          <span class="no">10.3</span>An account closed under this Section loses its Credits and Virtual Items, which
+          are not refunded except where the law says they must be. We may also keep you out of multiplayer.
+        </p>
+      </section>
+
+      <section id="termination">
+        <h2><span class="n">11.</span>Suspension and Termination</h2>
+        <p class="cl">
+          <span class="no">11.1</span>You may stop using the Services at any time, and may delete your account as
+          described in Section 3.8.
+        </p>
+        <p class="cl">
+          <span class="no">11.2</span>We may suspend or close your account, or limit your access to all or part of the
+          Services, if you break these Terms, if we reasonably suspect fraud or abuse, if a payment is reversed for
+          something that was delivered, under <a href="#harassment">Section 10</a>, or where the law requires it.
+        </p>
+        <p class="cl">
+          <span class="no">11.3</span>If your account is closed for breaking these Terms, its Credits and Virtual Items
+          are lost and are not refunded, except where the law says they must be.
+        </p>
+        <p class="cl">
+          <span class="no">11.4</span>Anything in these Terms that by its nature should continue after your use of the
+          Services ends will continue, including Sections 4.2, 7.3 and 8.4 and Sections 12 to 21.
+        </p>
+      </section>
+
+      <section id="your-content">
+        <h2><span class="n">12.</span>Your Content</h2>
+        <p class="cl">
+          <span class="no">12.1</span><span class="t">“Your Content”</span> is anything you create in, or bring into,
+          the Services, including the character you make and the name you type for a room.
+        </p>
+        <p class="cl">
+          <span class="no">12.2</span>You keep whatever rights you have in Your Content. You give us a worldwide,
+          non-exclusive, royalty-free licence to host, store, copy, show and transmit it as needed to run the Services
+          (for example, to show your character to the other players in your room), for as long as it is in the
+          Services.
+        </p>
+        <p class="cl">
+          <span class="no">12.3</span>You must have the right to anything you bring in, and Your Content must not be
+          unlawful, infringe anyone's rights, or be hateful or sexually explicit. We may remove Your Content that breaks
+          these Terms.
+        </p>
+        <p class="cl">
+          <span class="no">12.4</span>If you send us ideas or suggestions, you give us a non-exclusive, perpetual,
+          royalty-free licence to use them, and we owe you nothing for doing so.
+        </p>
+      </section>
+
+      <section id="our-rights">
+        <h2><span class="n">13.</span>Our Intellectual Property</h2>
+        <p class="cl">
+          <span class="no">13.1</span>The Services, including their code, art, music, sounds, story, characters and
+          name, belong to WolfAtTheGate LLC or its licensors and are protected by copyright, trademark and other laws.
+          We give you a limited, personal, non-exclusive, non-transferable and revocable licence to play Sharktown at
+          our official address, for your own entertainment.
+        </p>
+        <p class="cl">
+          <span class="no">13.2</span>You may not copy, modify, rehost, redistribute, sell, or make your own version of
+          the Services, in whole or in part, without our written permission.
+        </p>
+        <p class="cl">
+          <span class="no">13.3</span>You are welcome to stream, record and share videos and screenshots of yourself
+          playing, including on channels that earn money.
+        </p>
+        <p class="cl">
+          <span class="no">13.4</span>Sharktown is built with open-source software, used under its own licences: see
+          the <a href="third-party-licenses.txt" target="_blank" rel="noopener noreferrer">third-party licences</a>.
+        </p>
+      </section>
+
+      <section id="third-parties">
+        <h2><span class="n">14.</span>Third-Party Services</h2>
+        <p class="cl">
+          <span class="no">14.1</span>Parts of the Services are provided by other companies: Stripe takes payments,
+          Cloudflare runs our online service, Resend delivers our e-mail, GitHub hosts the website, and Google provides
+          analytics if you allow it. Their own terms and privacy policies apply to what they do, and we are not
+          responsible for services we do not control.
+        </p>
+      </section>
+
+      <section id="security">
+        <h2><span class="n">15.</span>Security</h2>
+        <p class="cl">
+          <span class="no">15.1</span>We take reasonable care to keep accounts safe: your password never leaves your
+          device (only a key made from it is sent, and we keep only a scrambled form of that), signing in needs a code
+          from your e-mail as well, and card payments are handled entirely by Stripe. No system is perfectly secure, and
+          we cannot promise that ours is. Use a password you do not use anywhere else.
+        </p>
+      </section>
+
+      <section id="warranty">
+        <h2><span class="n">16.</span>Disclaimer of Warranties</h2>
+        <div class="legal-caps">
+          <p class="cl caps">
+            <span class="no">16.1</span>To the fullest extent the law allows, the Services, including Credits and
+            Virtual Items, are provided “as is” and “as available”, without warranty of any kind, whether express,
+            implied or statutory, including any implied warranty of merchantability, fitness for a particular purpose,
+            title or non-infringement. We do not promise that the Services will work, be available, be secure or be free
+            of bugs, or that any progress or data will be kept.
+          </p>
+        </div>
+        <p class="cl">
+          <span class="no">16.2</span>This does not take away the rights the law gives you over things you have paid for
+          (see <a href="#refunds">Section 7</a>), or any warranty that the law says cannot be excluded.
+        </p>
+      </section>
+
+      <section id="liability">
+        <h2><span class="n">17.</span>Limitation of Liability</h2>
+        <div class="legal-caps">
+          <p class="cl caps">
+            <span class="no">17.1</span>To the fullest extent the law allows, WolfAtTheGate LLC, its members and the
+            people who work on Sharktown are not liable for any indirect, incidental, special, consequential or punitive
+            damages, or for any loss of data, progress, Virtual Items, profits or goodwill, arising from or related to
+            the Services or these Terms, including anything another player does.
+          </p>
+          <p class="cl caps">
+            <span class="no">17.2</span>To the fullest extent the law allows, our total liability to you for all claims
+            arising from or related to the Services or these Terms is limited to the greater of what you paid us in the
+            twelve months before the claim arose and US$50.
+          </p>
+        </div>
+        <p class="cl">
+          <span class="no">17.3</span>Some places do not allow these exclusions or limits, so they may not all apply to
+          you. Nothing in these Terms limits liability for death or personal injury caused by negligence, for fraud, or
+          for anything else the law says cannot be limited.
+        </p>
+      </section>
+
+      <section id="indemnity">
+        <h2><span class="n">18.</span>Indemnity</h2>
+        <p class="cl">
+          <span class="no">18.1</span>To the extent the law allows, you agree to indemnify WolfAtTheGate LLC against
+          claims brought by others, and the losses and reasonable costs (including legal fees) that come from them,
+          arising from your breach of these Terms or from Your Content.
+        </p>
+      </section>
+
+      <section id="disputes">
+        <h2><span class="n">19.</span>Disputes and Governing Law</h2>
+        <p class="cl">
+          <span class="no">19.1</span><strong>Talk to us first.</strong> Before bringing a claim against us, you agree to
+          write to us at <a href="mailto:sharktownsupport@wolfatthegate.com">sharktownsupport@wolfatthegate.com</a>,
+          say what the problem is and what you want, and give us 30 days to put it right.
+        </p>
+        <p class="cl">
+          <span class="no">19.2</span><strong>Governing law.</strong> These Terms, and any dispute arising from them or
+          from the Services, are governed by the laws of the State of Ohio, USA, without regard to its conflict-of-law
+          rules. If you are a consumer, this does not take away the protection of the mandatory laws of the country
+          where you live.
+        </p>
+        <p class="cl">
+          <span class="no">19.3</span><strong>Courts.</strong> Disputes will be heard in the state or federal courts
+          located in Ohio, and you and we agree to their jurisdiction. Either of us may instead bring an individual
+          claim in a small-claims court that has jurisdiction over it. If you are a consumer in the European Union or
+          the United Kingdom, you may also bring proceedings in the courts of the country where you live.
+        </p>
+      </section>
+
+      <section id="changes">
+        <h2><span class="n">20.</span>Changes to These Terms</h2>
+        <p class="cl">
+          <span class="no">20.1</span>We may update these Terms as the game grows, and will change the “Last updated”
+          date at the top when we do. If a change matters to people with accounts, we will say so in the game before it
+          takes effect, and may ask you to agree to the updated Terms before you buy anything else.
+        </p>
+        <p class="cl">
+          <span class="no">20.2</span>Using the Services after a change takes effect means you accept the updated
+          Terms. If you do not accept them, stop using the Services and, if you wish, delete your account.
+        </p>
+        <p class="cl">
+          <span class="no">20.3</span>A change does not apply to a dispute that arose before the change took effect.
+        </p>
+      </section>
+
+      <section id="general">
+        <h2><span class="n">21.</span>General</h2>
+        <p class="cl">
+          <span class="no">21.1</span><strong>Entire agreement.</strong> These Terms, the Privacy Policy, and what you
+          are shown and agree to when you make a purchase are the whole agreement between you and us about the
+          Services.
+        </p>
+        <p class="cl">
+          <span class="no">21.2</span><strong>Severability.</strong> If any part of these Terms is found unenforceable,
+          the rest stays in effect, and that part is applied as far as the law allows.
+        </p>
+        <p class="cl">
+          <span class="no">21.3</span><strong>No waiver.</strong> If we do not enforce a provision, we do not give up
+          the right to enforce it later.
+        </p>
+        <p class="cl">
+          <span class="no">21.4</span><strong>Assignment.</strong> You may not transfer your rights or obligations
+          under these Terms. We may transfer ours, for example as part of a sale or reorganisation of our business,
+          provided your rights under these Terms are not reduced.
+        </p>
+        <p class="cl">
+          <span class="no">21.5</span><strong>Events beyond our control.</strong> We are not responsible for a failure
+          or delay caused by something beyond our reasonable control, including an outage of a service we rely on.
+        </p>
+        <p class="cl">
+          <span class="no">21.6</span><strong>Electronic communications.</strong> You agree that we may send you
+          notices, confirmations and other communications by e-mail or in the game, and that they satisfy any legal
+          requirement for a communication to be in writing. Notices to us go to
+          <a href="mailto:sharktownsupport@wolfatthegate.com">sharktownsupport@wolfatthegate.com</a>.
+        </p>
+        <p class="cl">
+          <span class="no">21.7</span><strong>Interpretation.</strong> Headings are for convenience only.
+          “Including” means “including without limitation”. These Terms are written in English; if a translation is
+          provided, the English version governs, as far as the law allows.
+        </p>
+        <p class="cl">
+          <span class="no">21.8</span><strong>No third-party rights.</strong> Nobody other than you and us has any
+          right to enforce these Terms.
+        </p>
+      </section>
+
+      <section id="contact">
+        <h2><span class="n">22.</span>Contact</h2>
+        <address class="legal-address">
+          <strong>WolfAtTheGate LLC</strong><br />
+          Your account, a purchase, a refund, a legal notice or your personal data:
+          <a href="mailto:sharktownsupport@wolfatthegate.com">sharktownsupport@wolfatthegate.com</a><br />
+          Bug reports and suggestions:
+          <a href="https://github.com/wolfatthegate/sharktown/issues" target="_blank" rel="noopener noreferrer"
+            >our GitHub page</a
+          >, which is public: don't put personal details there.
+        </address>
+      </section>
+    </main>
+
+    <footer class="legal-foot">
+      <span>© 2026 WolfAtTheGate LLC. All rights reserved. Sharktown is a trademark of WolfAtTheGate LLC.</span>
+      <nav aria-label="Legal pages"><a href="terms.html">Terms of Use</a> · <a href="privacy.html">Privacy Policy</a></nav>
+    </footer>
+  </body>
+</html>
